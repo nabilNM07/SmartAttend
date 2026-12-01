@@ -165,6 +165,7 @@ void Attendance::takeAttendance()
     {
         records.resize(oldSize);
         cout << "\nError saving attendance records!\n";
+        return;
     }
 
     cout << "\nAttendance taken successfully!\n";
