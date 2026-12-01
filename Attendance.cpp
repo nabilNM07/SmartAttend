@@ -30,31 +30,19 @@ bool isValidDate(const string &date)
             return false;
     }
 
-    int year =
-        (date[0] - '0') * 1000 +
-        (date[1] - '0') * 100 +
-        (date[2] - '0') * 10 +
-        (date[3] - '0');
+    int year = (date[0] - '0') * 1000 + (date[1] - '0') * 100 + (date[2] - '0') * 10 + (date[3] - '0');
 
-    int month =
-        (date[5] - '0') * 10 +
-        (date[6] - '0');
+    int month = (date[5] - '0') * 10 + (date[6] - '0');
 
-    int day =
-        (date[8] - '0') * 10 +
-        (date[9] - '0');
+    int day = (date[8] - '0') * 10 + (date[9] - '0');
 
     if (year == 0 || month < 1 || month > 12)
         return false;
 
-    int daysInMonth[] = {
-        31, 28, 31, 30, 31, 30,
-        31, 31, 30, 31, 30, 31};
+    int daysInMonth[] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
 
     //! leap year
-    bool leapYear =
-        (year % 400 == 0) ||
-        (year % 4 == 0 && year % 100 != 0);
+    bool leapYear = (year % 400 == 0) || (year % 4 == 0 && year % 100 != 0);
 
     if (leapYear && month == 2)
     {
@@ -67,7 +55,7 @@ bool isValidDate(const string &date)
 void Attendance::takeAttendance()
 {
     FileManager fileManager;
-    //* Load previous attendance records from file
+    //todo: Load previous attendance records from file
     records = fileManager.loadAttendanceRecords();
 
     string section, date;
@@ -162,8 +150,7 @@ void Attendance::takeAttendance()
 
     if (!foundStudent)
     {
-        cout << "\nNo students found in section "
-             << section << "!\n";
+        cout << "\nNo students found in section " << section << "!\n";
         return;
     }
 
@@ -171,10 +158,7 @@ void Attendance::takeAttendance()
 
     size_t oldSize = records.size();
 
-    records.insert(
-        records.end(),
-        newRecords.begin(),
-        newRecords.end());
+    records.insert(records.end(), newRecords.begin(), newRecords.end());
 
     //! Save all records permanently
     if (!fileManager.saveAttendanceRecords(records))
@@ -250,25 +234,21 @@ void Attendance::viewAttendanceRecords()
 
         if (!studentExists)
         {
-            students.push_back({record.studentID,
-                                record.studentName});
+            students.push_back({record.studentID, record.studentName});
         }
     }
 
     //! selected section has records or not
     if (students.empty())
     {
-        cout << "\nNo attendance records found for section "
-            << section << "!\n";
-
+        cout << "\nNo attendance records found for section " << section << "!\n";
         return;
     }
 
     //! Sorting dates and students
     sort(dates.begin(), dates.end());
 
-    sort(students.begin(), students.end(),
-        [](const StudentRow &a, const StudentRow &b)
+    sort(students.begin(), students.end(), [] (const StudentRow &a, const StudentRow &b)
         {
             return a.id < b.id;
         });
@@ -301,9 +281,7 @@ void Attendance::viewAttendanceRecords()
 
             for (const auto &record : records)
             {
-                if (record.studentID == student.id &&
-                    record.section == section &&
-                    record.date == date)
+                if (record.studentID == student.id && record.section == section && record.date == date)
                 {
                     if (record.status == "Present")
                         status = "P";
@@ -355,8 +333,7 @@ void Attendance::viewAttendanceRecords()
 
         for (const auto &record : records)
         {
-            if (record.studentID == student.id &&
-                record.section == section)
+            if (record.studentID == student.id && record.section == section)
             {
                 if (record.status == "Present")
                     presentCount++;
@@ -370,15 +347,12 @@ void Attendance::viewAttendanceRecords()
         }
 
         //! Late attendance
-        int effectivePresent =
-            presentCount + (lateCount + 1) / 2;
+        int effectivePresent = presentCount + (lateCount + 1) / 2;
 
-        int effectiveAbsent =
-            absentCount + lateCount / 2;
+        int effectiveAbsent = absentCount + lateCount / 2;
 
         //! attendance percentage
-        double percentage =
-            (100.0 * effectivePresent) / totalClasses;
+        double percentage = (100.0 * effectivePresent) / totalClasses;
 
 
         cout << left
@@ -395,9 +369,7 @@ void Attendance::viewAttendanceRecords()
         //! students with low attendance
         if (percentage < 75.0)
         {
-            warnings.push_back({student.id,
-                                student.name,
-                                percentage});
+            warnings.push_back({student.id, student.name, percentage});
         }
     }
 
@@ -412,13 +384,9 @@ void Attendance::viewAttendanceRecords()
     {
         for (const auto &warning : warnings)
         {
-            cout << "\nWARNING: "
-                << warning.name
-                << " (ID: " << warning.id << ")";
+            cout << "\nWARNING: " << warning.name << " (ID: " << warning.id << ")";
 
-            cout << "\nAttendance: "
-                << fixed << setprecision(1)
-                << warning.percentage << "%";
+            cout << "\nAttendance: " << fixed << setprecision(1) << warning.percentage << "%";
 
             cout << "\nRequired: 75%\n";
         }
@@ -497,8 +465,7 @@ void Attendance::viewStudentAttendanceReport()
     {
         if (record.section == section)
         {
-            if (find(dates.begin(), dates.end(), record.date)
-                == dates.end())
+            if (find(dates.begin(), dates.end(), record.date) == dates.end())
             {
                 dates.push_back(record.date);
             }
@@ -536,9 +503,7 @@ void Attendance::viewStudentAttendanceReport()
 
         for (const auto& record : records)
         {
-            if (record.studentID == studentID &&
-                record.section == section &&
-                record.date == date)
+            if (record.studentID == studentID && record.section == section && record.date == date)
             {
                 status = record.status;
                 break;
@@ -566,15 +531,12 @@ void Attendance::viewStudentAttendanceReport()
     int totalClasses = dates.size();
 
     //! Late attendance rule
-    int effectivePresent =
-        presentCount + (lateCount + 1) / 2;
+    int effectivePresent = presentCount + (lateCount + 1) / 2;
 
-    int effectiveAbsent =
-        absentCount + lateCount / 2;
+    int effectiveAbsent = absentCount + lateCount / 2;
 
     //! attendance percentage
-    double percentage =
-        (100.0 * effectivePresent) / totalClasses;
+    double percentage = (100.0 * effectivePresent) / totalClasses;
 
     cout << "\nAdjusted Present: " << effectivePresent;
     cout << "\nAdjusted Absent: " << effectiveAbsent;
@@ -592,8 +554,7 @@ void Attendance::viewStudentAttendanceReport()
 
     cout << fixed << setprecision(1);
 
-    cout << "\nAttendance Percentage: "
-        << percentage << "%\n";
+    cout << "\nAttendance Percentage: " << percentage << "%\n";
 
     //! Low attendance warning
     if (percentage < 75.0)
