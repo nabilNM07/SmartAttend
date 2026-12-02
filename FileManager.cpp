@@ -5,8 +5,7 @@
 using namespace std;
 
 //! Save attendance records to a file
-bool FileManager::saveAttendanceRecords(
-    const vector<AttendanceRecord>& records)
+bool FileManager::saveAttendanceRecords(const vector<AttendanceRecord>& records)
 {
     ofstream file("data/attendance.txt");
 

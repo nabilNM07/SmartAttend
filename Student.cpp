@@ -18,7 +18,6 @@ Student::Student()
     department = "";
     section = "";
 }
-
 Student::Student(int id, string name, string department, string section)
 {
     this->id = id;
@@ -27,7 +26,7 @@ Student::Student(int id, string name, string department, string section)
     this->section = section;
 }
 
-//! getter functions
+
 int Student::getId() const
 {
     return id;
@@ -109,10 +108,7 @@ void StudentManager::showStudentMenu()
 }
 
 
-// ========================================
-// 1. ADD STUDENTS SECTION-WISE
-// ========================================
-
+//! (1) ADD STUDENTS SECTION-WISE
 void StudentManager::addStudentsBySection()
 {
     FileManager fileManager;
