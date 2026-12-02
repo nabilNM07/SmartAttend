@@ -18,7 +18,8 @@ void showMainMenu()
     cout << "2. Take Attendance\n";
     cout << "3. View Attendance Records\n";
     cout << "4. Individual Student Report\n";
-    cout << "5. Exit\n";
+    cout << "5. Edit Attendance\n";
+    cout << "6. Exit\n";
 
     cout << "====================================\n";
 }
@@ -69,12 +70,15 @@ int main()
             break;
 
         case 5:
-            cout << "\nThanks for using SmartAttend!\n";
-            cout << "Exiting the program...\n";
+            attendance.editAttendance();
+            break;
+        
+        case 6:
+            cout << "\nExiting the program. Goodbye!\n";
             return 0;
 
         default:
-            cout << "\nInvalid choice! Please select 1-5.\n";
+            cout << "\nInvalid choice! Please select 1-6.\n";
         }
     }
     return 0;

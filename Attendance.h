@@ -19,6 +19,7 @@ class Attendance {
     
     public:
         void takeAttendance();
+        void editAttendance();
         void viewAttendanceRecords();
         void viewStudentAttendanceReport();
 };

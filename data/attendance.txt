@@ -5,7 +5,7 @@
 3C|2026-11-26|302|Karim|Absent
 3C|2026-11-26|303|Nabil|Late
 3C|2026-11-26|304|hamem|Present
-5C|2026-11-28|501|Razon|Present
+5C|2026-11-28|501|Razon|Absent
 5C|2026-11-28|502|Tamim|Absent
 5C|2026-11-28|503|Toriqul|Late
 5C|2026-11-29|501|Razon|Absent

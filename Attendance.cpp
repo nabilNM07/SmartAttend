@@ -397,6 +397,152 @@ void Attendance::viewAttendanceRecords()
 }
 
 
+void Attendance::editAttendance()
+{
+    FileManager fileManager;
+
+    //! Load saved attendance records
+    records = fileManager.loadAttendanceRecords();
+
+    if(records.empty())
+    {
+        cout << "\nNo attendance records found.\n";
+        return;
+    }
+
+    string section, date;
+
+    cout << "\n======== Edit Attendance ========\n";
+
+    cout << "Enter section: ";
+    cin >> section;
+
+    //! date validation
+    while (true)
+    {
+        cout << "Enter date (YYYY-MM-DD): ";
+        cin >> date;
+
+        if (isValidDate(date))
+            break;
+
+        cout << "\nInvalid date! Please enter a valid date.\n";
+    }
+
+    //! display attendance for selected section
+    bool sessionFound = false;
+    cout << "\n========== SESSION RECORDS ==========\n";
+
+    cout << left
+        << setw(12) << "Student ID"
+        << setw(18) << "Student Name"
+        << "Status\n";
+
+    cout << string(50, '-') << "\n";
+
+    for (const auto &record : records)
+    {
+        if (record.section == section && record.date == date)
+        {
+            sessionFound = true;
+
+            cout << left
+                << setw(12) << record.studentID
+                << setw(18) << record.studentName
+                << record.status << "\n";
+        }
+    }
+
+    if (!sessionFound)
+    {
+        cout << "\nNo attendance found for section " << section << " on "<< date << "!\n";
+        return;
+    }
+
+    int studentID;
+    while(true)
+    {
+        cout << "\nEnter Student ID to edit: ";
+
+        if (!(cin >> studentID))
+        {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+            cout << "Invalid ID! Enter a number.\n";
+            continue;
+        }
+        if (studentID > 0)
+            break;
+
+        cout << "Student ID must be positive.\n";
+    }
+
+    AttendanceRecord* selectedRecord = nullptr;
+    for (auto &record : records)
+    {
+        if (record.studentID == studentID && record.section == section && record.date == date)
+        {
+            selectedRecord = &record;
+            break;
+        }
+    }
+
+    if(selectedRecord == nullptr)
+    {
+        cout << "\nNo attendance record found for Student ID " << studentID << " in section " << section << " on "<< date << "!\n";
+        return;
+    }
+
+    cout << "\nStudent Name: " << selectedRecord->studentName;
+    cout << "\nCurrent Status: " << selectedRecord->status;
+
+    //! select new status
+    cout << "\n\n1. Present";
+    cout << "\n2. Absent";
+    cout << "\n3. Late\n";
+
+    int choice;
+    while (true)
+    {
+        cout << "Enter new Status (1-3): ";
+
+        if (!(cin >> choice))
+        {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+            cout << "\nInvalid input! Please Try again.\n";
+            continue;
+        }
+        if (choice >= 1 && choice <= 3)
+            break;
+
+        cout << "\nInvalid choice! Please enter 1, 2, or 3.\n";
+    }
+
+    string oldStatus = selectedRecord->status;
+
+    if (choice == 1)
+        selectedRecord->status = "Present";
+    else if (choice == 2)
+        selectedRecord->status = "Absent";
+    else if (choice == 3)
+        selectedRecord->status = "Late";
+
+    //!TODO: Save updated attendance
+    if (!fileManager.saveAttendanceRecords(records))
+    {
+        selectedRecord->status = oldStatus;
+        cout << "\nError saving updated attendance record!\n";
+        return;
+    }
+
+    cout << "\nAttendance updated successfully!\n";
+    cout << "New Status: " << selectedRecord->status << "\n";
+}
+
+
 void Attendance::viewStudentAttendanceReport()
 {
     FileManager fileManager;
