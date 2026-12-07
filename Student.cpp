@@ -391,9 +391,7 @@ void StudentManager::deleteStudent()
         return;
     }
 
-    auto it = find_if(
-        students.begin(),
-        students.end(),
+    auto it = find_if(students.begin(), students.end(),
         [id](const Student& student)
         {
             return student.getId() == id;
