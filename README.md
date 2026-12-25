@@ -23,9 +23,9 @@
 ```text
 SmartAttend/
 ├── data/
-│   ├── students.txt         # Auto-generated student database
-│   └── attendance.txt       # Auto-generated attendance logs
-├── screenshots/             # Folder for terminal screenshots
+│   ├── students.txt         
+│   └── attendance.txt       
+├── screenshots/           
 ├── Attendance.h
 ├── Attendance.cpp
 ├── FileManager.h
