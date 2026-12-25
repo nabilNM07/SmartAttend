@@ -25,7 +25,9 @@ SmartAttend/
 ├── data/
 │   ├── students.txt         
 │   └── attendance.txt       
-├── screenshots/           
+├── screenshots/  
+│   ├── attendance-report.png        
+│   └── main-menu.png
 ├── Attendance.h
 ├── Attendance.cpp
 ├── FileManager.h
